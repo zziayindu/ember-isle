@@ -207,9 +207,11 @@ function drawWolf(ctx, w, time) {
   // Snout.
   ctx.fillStyle = PALETTE.wolfDark;
   ctx.beginPath(); ctx.ellipse(24 * dir, -4, 7, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-  // Eye.
+  // Eye: a bright red glint, so the wolf reads as a threat even at 300px.
   ctx.fillStyle = PALETTE.wolfEye;
-  ctx.beginPath(); ctx.arc(17 * dir, -8, 2.4, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(17 * dir, -8, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255, 90, 78, 0.35)';
+  ctx.beginPath(); ctx.arc(17 * dir, -8, 6, 0, Math.PI * 2); ctx.fill();
   // Legs.
   ctx.strokeStyle = PALETTE.wolfDark;
   ctx.lineWidth = 4;
@@ -444,7 +446,7 @@ function drawHud(ctx, world) {
   ctx.font = `15px ${FONT}`;
   ctx.fillStyle = PALETTE.muted;
   ctx.fillText(`Gathered ${world.gathered}   Built ${world.built}`, FIELD.width - 206, 58);
-  ctx.fillText(`Wolves ${world.kills}   Best: ${world.bestDays} day${world.bestDays === 1 ? '' : 's'}`, FIELD.width - 206, 80);
+  ctx.fillText(`Slain ${world.kills}   Best: ${world.bestDays} day${world.bestDays === 1 ? '' : 's'}`, FIELD.width - 206, 80);
   // Night threat banner.
   if (world.isNight() && world.wolves.length > 0) {
     ctx.fillStyle = 'rgba(120, 16, 16, 0.85)';

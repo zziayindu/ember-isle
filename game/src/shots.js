@@ -63,11 +63,11 @@ export function stageShot(name, world) {
     buildAt(world, 'campfire', 220, 0);
     p.torch = true;
     world.addItem('torch', 1);
-    // Three wolves closing in from the dark.
+    // Three wolves closing in from the dark, half inside the firelight's edge.
     world.wolves = [
-      { x: p.x - 170, y: p.y - 120, hp: 3, biteTimer: 0, hurtTimer: 0, dead: false, phase: 0.5 },
-      { x: p.x + 190, y: p.y - 60, hp: 3, biteTimer: 0, hurtTimer: 0, dead: false, phase: 1.7 },
-      { x: p.x + 120, y: p.y + 150, hp: 2, biteTimer: 0, hurtTimer: 0, dead: false, phase: 2.9 },
+      { x: p.x - 130, y: p.y - 85, hp: 3, biteTimer: 0, hurtTimer: 0, dead: false, phase: 0.5 },
+      { x: p.x + 150, y: p.y - 45, hp: 3, biteTimer: 0, hurtTimer: 0, dead: false, phase: 1.7 },
+      { x: p.x + 95, y: p.y + 115, hp: 2, biteTimer: 0, hurtTimer: 0, dead: false, phase: 2.9 },
     ];
     p.health = 78;
     p.hunger = 54;
